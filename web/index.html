@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main>
+  <header class="wide">
+    <h1>Personal Dashboard</h1>
+    <label>Tanggal <input type="date" id="day"></label>
+    <label>Target belajar (jam) <input type="number" id="target" min="0.5" max="24" step="0.5"></label>
+  </header>
+  <section>
+    <h2>Study stopwatch</h2>
+    <div id="time">00:00:00</div>
+    <button id="play" class="primary">Play</button> <button id="stop">Stop</button>
+  </section>
+  <section>
+    <h2>Progres target</h2>
+    <div class="ring"><svg id="ring" viewBox="0 0 120 120"></svg><div><b id="pct"></b><span id="sum"></span></div></div>
+    <ul id="legend"></ul>
+  </section>
+  <section class="wide"><h2>Laporan belajar</h2><div id="subjectBars"></div><ul id="sessionList"></ul></section>
+</main>
+<dialog id="box">
+  <form id="sessionForm">
+    <h2>Simpan putaran belajar</h2>
+    <label>Pelajaran <input id="subject" list="subjects" maxlength="40" required></label>
+    <datalist id="subjects"></datalist>
+    <label>Durasi (menit) <input id="minutes" type="number" min="0.1" max="1440" step="0.1" required></label>
+    <button class="primary">Simpan</button> <button type="button" id="cancel">Lanjutkan</button> <button type="button" id="discard">Buang</button>
+  </form>
+</dialog>
+<!-- Urutan penting: main.js harus paling akhir -->
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/learning.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
